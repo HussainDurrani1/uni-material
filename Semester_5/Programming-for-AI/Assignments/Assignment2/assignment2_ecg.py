@@ -135,8 +135,15 @@ def read_wfdb_format16(record_base):
         leads.append(parts[-1])
     if len(set(file_names)) != 1:
         raise ValueError("Multiple WFDB .dat files per record are not supported")
-    if set(leads) != set(LEAD_ORDER):
-        raise ValueError("Expected the standard 12 PTB-XL lead names")
+    # WFDB headers often use AVR/AVL/AVF rather than aVR/aVL/aVF.
+    # Treat capitalization consistently while preserving the required order.
+    normalized_leads = [lead.upper() for lead in leads]
+    normalized_order = [lead.upper() for lead in LEAD_ORDER]
+    if (len(set(normalized_leads)) != NUM_LEADS or
+            set(normalized_leads) != set(normalized_order)):
+        raise ValueError(
+            "Unexpected ECG lead names in {}: {} (expected {})".format(
+                header_path, leads, list(LEAD_ORDER)))
 
     data_path = header_path.parent / file_names[0]
     raw = np.fromfile(data_path, dtype="<i2")
@@ -145,7 +152,7 @@ def read_wfdb_format16(record_base):
     raw = raw.reshape(count, NUM_LEADS).astype(np.float64)
     raw -= np.asarray(baselines)[None, :]
     raw /= np.asarray(gains)[None, :]
-    order = [leads.index(lead) for lead in LEAD_ORDER]
+    order = [normalized_leads.index(lead) for lead in normalized_order]
     return raw[:, order]
 
 
