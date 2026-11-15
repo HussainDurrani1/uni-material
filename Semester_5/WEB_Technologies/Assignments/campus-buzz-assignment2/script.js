@@ -224,12 +224,14 @@ function showSchedulePage() {
     for (let i = 0; i < schedule.length; i++) {
         const event = events[schedule[i]];
 
+        const entryClass = event.price === 0 ? "price price-green" : "price price-yellow";
+
         const row = document.createElement("tr");
         row.innerHTML =
             "<td>" + event.name + "</td>" +
             "<td>" + event.date + ", " + event.time + "</td>" +
             "<td>" + event.venue + "</td>" +
-            "<td>" + event.priceText + "</td>" +
+            "<td><span class='" + entryClass + "'>" + event.priceText + "</span></td>" +
             "<td><button class='remove-btn' onclick='removeFromSchedule(\"" + schedule[i] + "\")'>Remove</button></td>";
         tbody.appendChild(row);
     }
@@ -262,3 +264,66 @@ function clearSchedule() {
 showScheduleCount();
 loadDetailPage();
 showSchedulePage();
+
+// ---------- Events page filters ----------
+
+let priceFilter = "all";
+
+function setPriceFilter(type) {
+    priceFilter = type;
+    const pills = document.querySelectorAll(".price-pill");
+    for (let i = 0; i < pills.length; i++) {
+        if (pills[i].dataset.price === type) {
+            pills[i].classList.add("active-pill");
+        } else {
+            pills[i].classList.remove("active-pill");
+        }
+    }
+}
+
+function applyFilters() {
+    const searchBox = document.getElementById("filter-search");
+    if (!searchBox) {
+        return;
+    }
+
+    const text = searchBox.value.toLowerCase();
+    const category = document.getElementById("filter-category").value;
+    const cols = document.querySelectorAll(".event-col");
+    let shown = 0;
+
+    for (let i = 0; i < cols.length; i++) {
+        const col = cols[i];
+        let show = true;
+
+        if (text !== "" && col.dataset.search.indexOf(text) === -1) {
+            show = false;
+        }
+        if (category !== "all" && col.dataset.category !== category) {
+            show = false;
+        }
+        if (priceFilter !== "all" && col.dataset.price !== priceFilter) {
+            show = false;
+        }
+
+        if (show) {
+            col.style.display = "";
+            shown = shown + 1;
+        } else {
+            col.style.display = "none";
+        }
+    }
+
+    document.getElementById("events-count").textContent = shown;
+}
+
+function clearFilters() {
+    const searchBox = document.getElementById("filter-search");
+    if (!searchBox) {
+        return;
+    }
+    searchBox.value = "";
+    document.getElementById("filter-category").value = "all";
+    setPriceFilter("all");
+    applyFilters();
+}
