@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        #btn {
+            background-color: red;
+            position: relative;
+            top: 15px;
+            left: 25px;
+            /* display: none; */
+        }
+    </style>
+</head>
+<body>
+
+<button id="btn" onclick="toggleDiv()">Hide</button>
+
+<div id="myDiv">
+    <h2>Hello World</h2>
+    <p>This is my content.</p>
+</div>
+
+<script>
+
+// let button = document.getElementById("btn");
+// button.addEventListener('click', toggleDiv)
+
+function toggleDiv() {
+
+    let div = document.getElementById("myDiv");
+    let btn = document.getElementById("btn");
+
+    if (div.style.display === "none") {
+
+        div.style.display = "block";
+        btn.innerHTML = "Hide";
+
+    }
+    else {
+
+        div.style.display = "none";
+        btn.innerHTML = "Show";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

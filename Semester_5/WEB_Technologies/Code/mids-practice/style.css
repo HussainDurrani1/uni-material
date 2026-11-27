@@ -1,0 +1,85 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Top Bar */
+.topbar {
+    background-color: #111;
+    color: white;
+    padding: 12px 30px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px;
+}
+
+.logo {
+    margin: 0;
+}
+
+.links {
+    display: flex;
+    gap: 20px;
+}
+
+.links a {
+    text-decoration: none;
+    color: black;
+}
+
+/* Three Images */
+.gallery {
+    display: flex;
+    width: 100%;
+    height: 250px;
+}
+
+.gallery img {
+    width: 33.33%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Footer */
+.footer {
+    background-color: #222;
+    color: white;
+    padding: 40px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.contact {
+    width: 40%;
+}
+
+.form-area {
+    width: 50%;
+}
+
+.form-area input,
+.form-area textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.form-area textarea {
+    height: 70px;
+}
+
+.form-area button {
+    padding: 10px 20px;
+}

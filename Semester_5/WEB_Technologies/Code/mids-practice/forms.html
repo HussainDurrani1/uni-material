@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Registration Form</title>
+
+    <style>
+        body {
+            background-color: #222;
+            color: white;
+            font-family: Arial;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 350px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #444;
+        }
+
+        input {
+            width: 95%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin-top: 10px;
+        }
+
+        #error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Registration Form</h2>
+
+        <p id="error"></p>
+
+        <form onsubmit="return validateForm()">
+
+            <label for="fname">First Name:</label>
+            <input type="text" id="fname">
+
+            <label for="lname">Last Name:</label>
+            <input type="text" id="lname">
+
+            <label for="email">Email:</label>
+            <input type="text" id="email">
+
+            <label for="password">Password:</label>
+            <input type="password" id="password">
+
+            <label for="cnic">CNIC:</label>
+            <input type="text" id="cnic" placeholder="12345-1234567-1">
+
+            <br><br>
+            Province:
+            <select id="province">
+                <option value="">Select Province</option>
+                <option value="Punjab">Punjab</option>
+                <option value="Sindh">Sindh</option>
+                <option value="KPK">KPK</option>
+                <option value="Balochistan">Balochistan</option>
+            </select>
+            <br><br>
+
+            <button type="submit">Submit</button>
+            <button type="reset">Reset</button>
+
+        </form>
+
+    </div>
+
+    <script>
+        function validateForm() {
+
+            let fname = document.getElementById("fname").value;
+            let lname = document.getElementById("lname").value;
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+            let cnic = document.getElementById("cnic").value;
+            let province = document.getElementById("province").value;
+
+            let error = document.getElementById("error");
+
+            error.innerHTML = "";
+
+            // Names: alphabets only
+            let namePattern = /^[A-Za-z]+$/;
+
+            if (fname.trim() === "" || lname.trim() === "") {
+                error.innerHTML = "Names cannot be empty";
+                return false;
+            }
+
+            if (!namePattern.test(fname) || !namePattern.test(lname)) {
+                error.innerHTML = "Names must contain alphabets only";
+                return false;
+            }
+
+            // Email: UCP domain
+            let emailPattern = /^[A-Za-z][A-Za-z0-9._%+-]*@ucp\.edu\.pk$/;
+
+            if (email.trim() === "") {
+                error.innerHTML = "Email cannot be empty";
+                return false;
+            }
+
+            if (!emailPattern.test(email)) {
+                error.innerHTML = "Invalid UCP email";
+                return false;
+            }
+
+            // Password: letters and numbers
+            let passwordPattern = /^(?=.*[A-Za-z])(?=.*[0-9]).+$/;
+
+            if (password === "") {
+                error.innerHTML = "Password cannot be empty";
+                return false;
+            }
+
+            if (!passwordPattern.test(password)) {
+                error.innerHTML = "Password must contain letters and numbers";
+                return false;
+            }
+
+            // CNIC: 5 digits - 7 digits - 1 digit
+            let cnicPattern = /^[0-9]{5}-[0-9]{7}-[0-9]{1}$/;
+
+            if (!cnicPattern.test(cnic)) {
+                error.innerHTML = "Invalid CNIC format";
+                return false;
+            }
+
+            if (province === "") {
+                error.innerHTML = "Please select a province.";
+                return false;
+            }
+
+            alert("Registration Successful");
+            return true;
+        }
+    </script>
+
+</body>
+
+</html>

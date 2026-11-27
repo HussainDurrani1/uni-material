@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Form Example</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    .error { color: red; }
+    .success { color: green; }
+  </style>
+</head>
+<body>
+
+  <h2>Contact Form</h2>
+
+  <form id="contactForm">
+    <label>Name:</label><br>
+    <input type="text" id="name"><br><br>
+
+    <label>Email:</label><br>
+    <input type="email" id="email"><br><br>
+
+    <label>Age:</label><br>
+    <input type="number" id="age"><br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="message"></p>
+
+  <script>
+    const form = document.getElementById("contactForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault(); 
+
+      let age = document.getElementById("age");
+      let ageVal = age.value;
+
+      if(ageVal == null){
+
+      }
+      if(ageVal < 10){
+          message.textContent = "Child";
+      }
+      else{
+        message.textContent = "Teen";
+      }
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+	if (name === "" || email === "") {
+        // message.textContent = "Please fill in all fields.";
+        // message.className = "error";
+        // return;
+      }
+      // message.textContent = `Thank you, ${name}! We received your email: ${email}`;
+      // message.className = "success";
+      form.reset(); 
+    });
+  </script>
+
+</body>
+</html>

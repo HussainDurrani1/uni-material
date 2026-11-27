@@ -183,9 +183,9 @@ print(StringReverse().reverse_words('hello world to AI'))
 # a. Read the string.
 # b. Count the characters
 # c. Display the result
-def count_characters(user_str: string):
+def count_characters(user_str):
     char_count = len(user_str)
-    print(f"The number of characters in the string is: {char_count}")
+    print(f"The number of characters in the string are: {char_count}")
 
 user_string = input("Enter a string: ")
 count_characters(user_string)
