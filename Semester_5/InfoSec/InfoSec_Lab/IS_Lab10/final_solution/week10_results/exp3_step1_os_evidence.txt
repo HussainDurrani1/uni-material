@@ -1,0 +1,7 @@
+
+--- OS evidence from service banners (target is this lab VM) ---
+$ uname -a
+Linux htch-runtime 7.0.0-56-generic #1 SMP PREEMPT_DYNAMIC Mon Dec  7 13:13:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+$ grep PRETTY /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+SSH banner: SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20 (from -sV scan)

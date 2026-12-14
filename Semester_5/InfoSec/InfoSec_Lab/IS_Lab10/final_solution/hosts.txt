@@ -1,0 +1,10 @@
+# Nmap 7.94SVN scan initiated Thu Dec 10 12:49:17 2026 as: nmap -sn --unprivileged -oN hosts.txt 198.19.0.0/30
+Strange read error from 198.19.0.1 (1 - 'Operation not permitted')
+Strange read error from 198.19.0.1 (1 - 'Operation not permitted')
+Nmap scan report for 198.19.0.0
+Host is up (0.00021s latency).
+Nmap scan report for 198.19.0.2
+Host is up (0.00045s latency).
+Nmap scan report for 198.19.0.3
+Host is up (0.00025s latency).
+# Nmap done at Thu Dec 10 12:49:30 2026 -- 4 IP addresses (3 hosts up) scanned in 13.00 seconds

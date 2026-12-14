@@ -1,0 +1,12 @@
+
+--- UDP evidence (nmap -sU needs raw sockets, blocked above) ---
+$ ss -unlp   (UDP listeners on target)
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+
+$ dig @198.19.0.1 google.com +short   (proves a real UDP service, DNS/53, on the other discovered host)
+198.18.147.41
+
+$ timeout 10 nmap -sU -p 53 198.19.0.1   (attempt on gateway)
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-12-10 12:52 PKT
+dnet: Failed to open device host0
+QUITTING!

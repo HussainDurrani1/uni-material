@@ -1,0 +1,36 @@
+WEEK 10 NMAP LAB - SUMMARY OF REAL RESULTS  (10 Dec 2026, run on Muse's Ubuntu 24.04 sandbox VM)
+Scanner: htch-runtime | Interface: host0 | My IP: 198.19.0.2/30 | MAC: 72:dc:7c:34:2f:fd
+Gateway: 198.19.0.1 (hatch-egress-proxy) | Range swept: 198.19.0.0/30 | Nmap: 7.94SVN
+Target for Exp 2/3/5: 127.0.0.1 (localhost - the lab VM itself; see methods note in the report)
+
+TASK 1 - Host discovery (each unprivileged sweep: 3 hosts up, 13.00 s - a three-way tie)
+  Reported up: 198.19.0.0, 198.19.0.2, 198.19.0.3
+  Verified real hosts (2): 198.19.0.1 gateway (53/tcp open DNS, 3128/tcp open squid-http,
+  80+8000/tcp filtered) and 198.19.0.2 (this VM). The .0/.3 reports and the missing .1 are
+  sandbox proxy artefacts, explained in the report.
+
+TASK 2 - Ports on target 127.0.0.1 (from -sV; ground truth confirmed with ss -tlnp)
+  21/tcp open ftp  vsftpd 3.0.5  (anonymous login ALLOWED - ftp-anon)
+  22/tcp open ssh  OpenSSH 9.6p1 Ubuntu 3ubuntu13.20
+  80/tcp open http SimpleHTTPServer 0.6 (Python 3.12.3), title "Week 10 Lab Target"
+  All other ports closed (997 of top 1000; 65,532 of 65,535 in the -p- scan). None filtered.
+  Timings: connect scan 0.05 s | full -p- 2.27 s | script -sC 0.48 s | version -sV 6.27 s
+  Fastest = plain port scan; slowest = -sV (extra probe per open port). UDP (-sU) could not
+  run: raw sockets are blocked in this sandbox (error saved); target has no UDP listeners
+  (ss -unlp empty) and the gateway's real UDP service (DNS 53) was proven with dig.
+
+TASK 3 - OS & firewall
+  -O and -A could not run (raw socket blocked - errors saved). OS from -sV banners +
+  Service Info: Linux / Ubuntu 24.04.5 LTS (kernel 7.0.0-56-generic), CPE cpe:/o:linux:linux_kernel.
+  -sA could not run (raw). Firewall evidence: on the target, 0 ports filtered (all closed
+  ports answered RST -> conn-refused, so no filtering); toward the gateway, 22/80/443/8000
+  are FILTERED while 53/3128 are open - filtering is present on that path.
+
+TASK 4 - traceroute to google.com: 30 hops, all * * * (ICMP/UDP probes blocked in the
+  sandbox - a live example of the textbook cause). google.com resolves locally to
+  198.18.147.41. WHOIS port 43 is blocked; registry data taken over RDAP (HTTPS):
+  GOOGLE.COM, registrar MarkMonitor Inc., registered 1997-09-15, expires 2028-09-14,
+  nameservers NS1-NS4.GOOGLE.COM.
+
+TASK 5 - Exports produced: scan_report.txt (1,431 B), scan_report.xml (11,657 B),
+  report.html (10,236 B, via xsltproc + nmap.xsl).

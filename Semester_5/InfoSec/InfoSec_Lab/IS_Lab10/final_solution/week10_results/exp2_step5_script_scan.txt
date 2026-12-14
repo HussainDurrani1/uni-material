@@ -1,0 +1,33 @@
+
+================================================================
+[2026-12-10 12:56:58 PKT]  $ nmap -sC -Pn --unprivileged 127.0.0.1
+================================================================
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-12-10 12:56 PKT
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.00011s latency).
+Not shown: 997 closed tcp ports (conn-refused)
+PORT   STATE SERVICE
+21/tcp open  ftp
+| ftp-syst: 
+|   STAT: 
+| FTP server status:
+|      Connected to 127.0.0.1
+|      Logged in as ftp
+|      TYPE: ASCII
+|      No session bandwidth limit
+|      Session timeout in seconds is 300
+|      Control connection is plain text
+|      Data connections will be plain text
+|      At session startup, client count was 3
+|      vsFTPd 3.0.5 - secure, fast, stable
+|_End of status
+| ftp-anon: Anonymous FTP login allowed (FTP code 230)
+|_Can't get directory listing: PASV failed: 550 Permission denied.
+22/tcp open  ssh
+| ssh-hostkey: 
+|   256 27:f8:3a:b0:f9:ba:94:ce:3a:79:7c:f5:6c:c3:cc:96 (ECDSA)
+|_  256 4a:68:86:df:d0:e1:7d:17:b3:3b:49:cc:31:27:97:fb (ED25519)
+80/tcp open  http
+|_http-title: Week 10 Lab Target
+
+Nmap done: 1 IP address (1 host up) scanned in 0.48 seconds

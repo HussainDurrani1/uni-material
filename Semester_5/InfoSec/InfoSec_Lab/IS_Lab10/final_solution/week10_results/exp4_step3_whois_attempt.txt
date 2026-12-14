@@ -1,0 +1,6 @@
+
+================================================================
+[2026-12-10 12:54:45 PKT]  $ whois google.com
+================================================================
+fgets: Connection reset by peer
+muse: Other TCP connections is turned off for this assistant. To allow it, ask the user to open Muse settings -> Permissions -> Direct network protocols and switch other_tcp from Deny to Ask.

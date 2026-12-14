@@ -1,0 +1,22 @@
+
+================================================================
+[2026-12-10 12:49:30 PKT]  $ nmap -sT -Pn -sV -p 53,80,3128,8000 198.19.0.1
+================================================================
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-12-10 12:49 PKT
+Strange read error from 198.19.0.1 (1 - 'Operation not permitted')
+Strange read error from 198.19.0.1 (1 - 'Operation not permitted')
+Nmap scan report for hatch-egress-proxy (198.19.0.1)
+Host is up (0.00034s latency).
+
+PORT     STATE    SERVICE     VERSION
+53/tcp   open     domain      (generic dns response: NOTIMP)
+80/tcp   filtered http
+3128/tcp open     squid-http?
+8000/tcp filtered http-alt
+1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.org/cgi-bin/submit.cgi?new-service :
+SF-Port53-TCP:V=7.94SVN%I=7%D=12/10%Time=6B1A5995%P=x86_64-pc-linux-gnu%r(
+SF:DNSVersionBindReqTCP,20,"\0\x1e\0\x06\x85\x84\0\x01\0\0\0\0\0\0\x07vers
+SF:ion\x04bind\0\0\x10\0\x03");
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 134.95 seconds

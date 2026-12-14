@@ -1,0 +1,10 @@
+
+================================================================
+[2026-12-10 12:57:18 PKT]  $ xsltproc /usr/share/nmap/nmap.xsl scan_report.xml -o report.html
+================================================================
+warning: failed to load external entity "-o"
+unable to parse -o
+http://www.w3.org/TR/html4/strict.dtd:81: parser error : xmlParseEntityDecl: entity ContentType not terminated
+    -- media type, as per [RFC2045]
+    ^
+unable to parse report.html

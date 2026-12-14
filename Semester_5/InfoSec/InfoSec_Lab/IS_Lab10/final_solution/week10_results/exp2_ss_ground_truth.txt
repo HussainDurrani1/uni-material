@@ -1,0 +1,7 @@
+
+$ ss -tlnp   (ground truth: services actually listening on the target)
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                           
+LISTEN 0      0            0.0.0.0:80        0.0.0.0:*    users:(("python3",pid=8462,fd=3))
+LISTEN 0      0            0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=8460,fd=3))   
+LISTEN 0      0            0.0.0.0:21        0.0.0.0:*    users:(("vsftpd",pid=8461,fd=3)) 
+LISTEN 0      0                  *:22              *:*    users:(("sshd",pid=8460,fd=4))   
