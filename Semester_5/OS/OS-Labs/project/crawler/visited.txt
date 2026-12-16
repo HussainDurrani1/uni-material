@@ -358,3 +358,13 @@ http://quotes.toscrape.com/tag/understanding/page/1/
 http://quotes.toscrape.com/tag/happiness/page/1/
 http://quotes.toscrape.com/tag/imagination/page/1/
 http://quotes.toscrape.com/tag/attributed-no-source/page/1/
+http://quotes.toscrape.com/tag/music/page/1/
+http://quotes.toscrape.com/page/4/
+https://quotes.toscrape.com/page/6/
+https://quotes.toscrape.com/tag/fear/page/1/
+http://quotes.toscrape.com/tag/dumbledore/page/1/
+https://quotes.toscrape.com/tag/inspiration/page/1/
+https://quotes.toscrape.com/tag/attributed/page/1/
+https://quotes.toscrape.com/tag/misattributed-to-einstein/page/1/
+https://quotes.toscrape.com/page/7/
+https://quotes.toscrape.com/author/Alexandre-Dumas-fils
