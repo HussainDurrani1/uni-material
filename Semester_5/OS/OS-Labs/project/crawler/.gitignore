@@ -1,0 +1,13 @@
+# Compiled binaries and build artifacts
+crawler
+crawler_tsan
+*.o
+*.tmp
+
+# Runtime crawl state files
+visited.txt
+queue.txt
+
+# Python test cache
+__pycache__/
+*.pyc
