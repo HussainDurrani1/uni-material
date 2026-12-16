@@ -1,0 +1,3 @@
+http://quotes.toscrape.com/tag/music/page/1/
+http://quotes.toscrape.com/page/4/
+https://quotes.toscrape.com/page/6/
